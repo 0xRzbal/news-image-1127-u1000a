@@ -1,4 +1,10 @@
-import { copyFileSync, mkdirSync, statSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -19,5 +25,10 @@ try {
 }
 
 if (!sameFile) {
-  copyFileSync(sourcePath, destinationPath);
+  try {
+    copyFileSync(sourcePath, destinationPath);
+  } catch {
+    mkdirSync(outputDirectory, { recursive: true });
+    writeFileSync(destinationPath, readFileSync(sourcePath));
+  }
 }
